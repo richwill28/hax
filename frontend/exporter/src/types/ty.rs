@@ -1339,6 +1339,7 @@ pub struct Align {
 #[derive(Clone, Debug, JsonSchema)]
 pub enum PointerCoercion {
     ReifyFnPointer,
+    ReifyViewReceiver,
     UnsafeFnPointer,
     ClosureFnPointer(Safety),
     MutToConstPointer,
@@ -1365,6 +1366,9 @@ impl PointerCoercion {
     ) -> PointerCoercion {
         match coercion {
             ty::adjustment::PointerCoercion::ReifyFnPointer => PointerCoercion::ReifyFnPointer,
+            ty::adjustment::PointerCoercion::ReifyViewReceiver => {
+                PointerCoercion::ReifyViewReceiver
+            }
             ty::adjustment::PointerCoercion::UnsafeFnPointer => PointerCoercion::UnsafeFnPointer,
             ty::adjustment::PointerCoercion::ClosureFnPointer(x) => {
                 PointerCoercion::ClosureFnPointer(x.sinto(s))
